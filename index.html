@@ -199,6 +199,12 @@ body.simple #bar .f i.k{border-color:#8d879b}
 .v2 .sat.open .more li::marker{color:var(--cl);font-weight:700}
 .cyl.bigb .brainy{width:172px;height:172px;margin:2px auto 12px;fill:#ff9fc6;stroke:#b3124f}.cyl.bigb .brainy .r{fill:#ff7fb2}
 .col{display:contents}@media(min-width:900px){.side .clu>.col{display:grid;gap:18px;align-content:start}.side .clu>.col.l{grid-area:1/1/3/2}.side .clu>.col.r{grid-area:1/3/3/4}}
+
+/* the brain line: every box plugs into the brain */
+#wires .mem>path:first-child{stroke-width:3.4;stroke-linejoin:round}#wires .mem circle{stroke:#fff;stroke-width:1.500}#wires.main:not(.hot) .mem{display:none}
+.tobrain{display:none}
+@media(min-width:900px){.v2 .team.team{row-gap:74px}}
+@media(max-width:899px){.tobrain{display:flex;align-items:center;gap:7px;margin:0 16px 14px;padding:6px 13px 6px 8px;min-height:40px;border:2px solid var(--gold);border-radius:99px;background:#fff6dc;color:#5d4a1c;font:600 13.500px/1.2 inherit;font-family:inherit;cursor:pointer;width:fit-content}.tobrain svg{width:26px;height:26px;fill:#ff9fc6;stroke:#b3124f;stroke-width:1.600;animation:none;margin:0}.tobrain .r{fill:#ff7fb2}}
 </style></head><body>
 <header><div><h1>How our AI-powered business fits together</h1><p>Draft for review, December 30, 2026. Built from our calls, Martin’s HQ doc, three training videos and the second brain workshop. Click a box to open it. Point at a box to see what it connects to. On a computer, press “Edit the map” to change anything.</p></div>
 <ol class="steps"><li class="on"><b>1. Map it</b>We are here</li><li><b>2. Cut it down</b>Keep only what we need</li><li><b>3. Choose tools</b>Nothing is chosen yet</li></ol></header>
@@ -467,9 +473,11 @@ const xtra=(id,d)=>{let h='';const row=(t,c,a)=>a?.length?`<div class="wire ${c}
  h+=row(/^(ag|jg)/.test(id)?'Where it works':'Goes to','to',d.to?.map(x=>b('to',x,nmQ[x])));
  if(d.n&&d.v1)return h+`<details class="from"><summary>From ${d.v1.length} ${d.v1.length>1?'boxes':'box'} in Version 1</summary>${row('','v1',d.v1.map(x=>b('v1',x,nmV1(x))))}</details>`;return h+row('Comes from Version 1','v1',d.v1?.map(x=>b('v1',x,nmV1(x))))};
 for(const z of Q)for(const c of z.n){Y[c[0]]??='';for(const s of c[6])if(/ agent$/i.test(s[2]))Y[s[0]]='agent'}Y.q11=Y.j11='agent';
+const MEM=[];for(const [p,b,l] of [['q','q8',['q1','q2','q3','q4','q5','q6','q7','q9','q10','q12','q11','ag1','ag2','ag3','ag4','ag0']],['j','j9',['j1','j2','j3','j4','j5','j6','j7','j8','j10','j11','jg1','jg2','jg3','jg4','jg0']]])for(const a of l){MEM.push([a,b]);VW.push({i:'m'+a,a,b,c:G,l:'',f:'m',fix:1})}
 for(const z of Q)for(const c of z.n){VW.push(...(c[5].dep?c[6].slice(0,1):c[6]).map((s,n)=>({i:'r'+s[0],a:c[0],b:s[0],c:CK[c[0]]||z.z,l:'',f:'r',fix:1})))}
 hx=900;
 map.insertAdjacentHTML('beforeend',Q.map(z=>`<section class="zone v2 ${z.v?'v3':''} ${z.id} ${z.shut?'shut':''}" id="z-${z.id}" style="--z:${z.z};--zt:${z.z};--f:${z.f}"><h2><span class="when">${z.when}</span>${he('span',z.t,'class="tl"')}<button class="fold" id="f-${z.id}" aria-expanded="${!z.shut}">${z.shut?'Show':'Hide'}</button></h2>${he('p',z.p)}${z.c=='team'?'<button class="allag" aria-expanded="false">Show all agents</button>':''}<div class="body ${z.c}">${z.n.map(c=>`<div class="clu ${c[0]} ${c[5].c||''} ${c[5].dep?'dep shut':''}" style="--cl:${CK[c[0]]||z.z}" data-n="${c[6].length}">${card([...c.slice(0,6),'bigb '+(c[5].x||'')+(c[0]=='q1'?' star':/^[qj]11$/.test(c[0])?' boss':'')])}${(R=>z.c=='side'&&c[6].length==4?`<div class="col l">${R(c[6].slice(0,2))}</div><div class="col r">${R(c[6].slice(2))}</div>`:R(c[6]))(L=>L.map(s=>card([...s,'sat'+(Y[s[0]]=='agent'?' bot':s[0]=='j1c'?' star':'')])).join(''))}</div>`).join('')}</div></section>`).join(''));
+for(const [a,b] of MEM){const h=$('#'+a+' .head'),n=$('#'+b+' .brainy');if(!h||!n||/^[aj]g/.test(a))continue;const t=document.createElement('button');t.className='tobrain';t.type='button';t.innerHTML=n.outerHTML+'<span>Connected to the brain</span>';t.onclick=e=>{e.stopPropagation();$('#'+b).scrollIntoView({behavior:'smooth',block:'center'})};h.after(t)}
 const svg=$('#wires'),BUILT=$$('.card');let TAB=2;try{const t=+localStorage['map:tab3'];if(t)TAB=t}catch{}
 map.dataset.tab=TAB;document.body.classList.toggle('simple',TAB>1);const tabOf=c=>c.closest('.v3')?3:c.closest('.v2')?2:1,inTab=c=>tabOf(c)==TAB;let cards=BUILT;
 const DEF={};for(const e of $$('[data-e]'))DEF[e.dataset.e]=e.innerHTML;for(const id in DT)DEF[id+'.tools']=DT[id].join(', ');
@@ -496,13 +504,22 @@ $('#barin').innerHTML=`<button class="go" id="ed">Edit the map</button><span cla
 // ---- arrows
 let gs=[];
 function wires(){const mk=PAL.map(([c],n)=>`<marker id="h${n}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="stroke:none;fill:${c}"/></marker>`).join('');
- const AW=[...S.w,...VW];svg.innerHTML='<defs>'+mk+'</defs>'+AW.map((w,n)=>`<g data-a="${w.a}" data-b="${w.b}" data-w="${w.i}"><path id="wire${n}" class="${/d/.test(w.f)?'dash':''} ${/s/.test(w.f)?'soft':''} ${/r/.test(w.f)?'ray':''}" stroke="${w.c}" ${/r/.test(w.f)?'':`marker-end="url(#h${Math.max(0,PAL.findIndex(p=>p[0]==w.c))})"`}/><path class="${w.fix?'nohit':'hit'}"/>${/[snr]/.test(w.f)?'':`<circle r="4.500" fill="${w.c}"><animateMotion dur="${3+n%4*.6}s" begin="${-n*.7}s" repeatCount="indefinite"><mpath href="#wire${n}"/></animateMotion></circle>`}${w.l?`<text fill="${w.c==G?'#8a6100':w.c}"></text>`:''}</g>`).join('')+'<path id="tmp" stroke="#5b45d6"/>';
+ const AW=[...S.w,...VW];svg.innerHTML='<defs>'+mk+'</defs>'+AW.map((w,n)=>`<g data-a="${w.a}" data-b="${w.b}" data-w="${w.i}"${w.f=='m'?' class="mem"':''}><path id="wire${n}" class="${/d/.test(w.f)?'dash':''} ${/s/.test(w.f)?'soft':''} ${/r/.test(w.f)?'ray':''}" stroke="${w.c}" ${/r/.test(w.f)?'':`marker-end="url(#h${Math.max(0,PAL.findIndex(p=>p[0]==w.c))})"`}${w.f=='m'?` marker-start="url(#h${PAL.findIndex(p=>p[0]==w.c)})"`:''}/><path class="${w.fix?'nohit':'hit'}"/>${/[snr]/.test(w.f)?'':`<circle r="4.500" fill="${w.c}"><animateMotion dur="${w.f=='m'?9+n%5:3+n%4*.6}s" begin="${-n*.7}s" repeatCount="indefinite"><mpath href="#wire${n}"/></animateMotion></circle>`}${w.l?`<text fill="${w.c==G?'#8a6100':w.c}"></text>`:''}</g>`).join('')+'<path id="tmp" stroke="#5b45d6"/>';
  gs=$$('g[data-w]',svg);gs.forEach((g,n)=>{g.ax=AW[n].fix?AW[n].f:''});S.w.forEach((w,n)=>{const t=$('text',gs[n]);if(t)t.textContent=w.l})}
 function draw(){if(innerWidth<900)return;const m=map.getBoundingClientRect();svg.setAttribute('width',m.width);svg.setAttribute('height',m.height);
  const rc={};for(const c of cards){const r=c.getBoundingClientRect();rc[c.id]=r.width?{l:r.left-m.left,r:r.right-m.left,t:r.top-m.top,b:r.bottom-m.top,x:(r.left+r.right)/2-m.left,y:(r.top+r.bottom)/2-m.top}:null}
  for(const g of gs){const a=rc[g.dataset.a],b=rc[g.dataset.b],p=g.firstChild;g.style.display=a&&b?'':'none';if(!a||!b)continue;let x1,y1,x2,y2,d;
   const hz=b.l-a.r>14||a.l-b.r>14;const A=g.dataset.a,B2=g.dataset.b,dn=A=='brain'&&B2=='icp'&&b.t>a.b,up=A=='results'&&B2=='brain'&&a.t>b.b;
-  if(g.ax=='r'){const cx=Math.max(a.l+16,Math.min(a.r-16,b.x)),cy=Math.max(a.t+16,Math.min(a.b-16,Math.min(b.y,b.t+40)));d=b.l>=a.r?`M${a.r} ${cy}H${b.l}`:b.r<=a.l?`M${a.l} ${cy}H${b.r}`:b.t>=a.b?`M${cx} ${a.b}V${b.t}`:`M${cx} ${a.t}V${b.b}`}
+  if(g.ax=='m'){const el=document.getElementById(A),zn=el.closest('.zone').getBoundingClientRect(),zr=zn.right-m.left,T=zr+Math.max(9,(m.width-zr)/2),by=b.y,pts=[],dep=/^[qj]?g[1-4]$|^ag[1-4]$/.test(A);
+   const near=cards.filter(c=>c!=el&&rc[c.id]&&c.closest('.clu')==el.closest('.clu')).map(c=>rc[c.id]);
+   if(b.l>a.r&&Math.min(a.b,b.b)>Math.max(a.t,b.t)){const y=(Math.max(a.t,b.t)+Math.min(a.b,b.b))/2;pts.push([a.r+3,y],[b.l-3,y])}
+   else{const own=el.closest('.clu').getBoundingClientRect();
+    if(dep){const x=a.r-34,y=a.t-46;pts.push([x,a.t-3],[x,y],[T,y])}
+    else if(/^[qj]11$/.test(A)||(zr-a.r<60&&!near.some(c=>c.l>=a.r))){const y=a.b-Math.min(46,(a.b-a.t)/3);pts.push([a.r+3,y],[T,y])}
+    else{const x=[a.r-60,a.x].find(x=>!near.some(c=>c.t>=a.b-2&&c.l<x+6&&c.r>x-6))??a.x,y=own.bottom-m.top+13;pts.push([x,a.b+3],[x,y],[T,y])}
+    pts.push([T,by],[b.r+3,by])}
+   d='M'+pts[0].join(' ');for(let i=1;i<pts.length;i++){const q=pts[i],o=pts[i-1],nx=pts[i+1];if(!nx){d+=`L${q[0]} ${q[1]}`;break}const s=(u,v)=>{const L=Math.hypot(u[0]-v[0],u[1]-v[1])||1,k=Math.min(10,L/2);return [v[0]+(u[0]-v[0])*k/L,v[1]+(u[1]-v[1])*k/L].join(' ')};d+=`L${s(o,q)}Q${q.join(' ')} ${s(nx,q)}`}}
+  else if(g.ax=='r'){const cx=Math.max(a.l+16,Math.min(a.r-16,b.x)),cy=Math.max(a.t+16,Math.min(a.b-16,Math.min(b.y,b.t+40)));d=b.l>=a.r?`M${a.r} ${cy}H${b.l}`:b.r<=a.l?`M${a.l} ${cy}H${b.r}`:b.t>=a.b?`M${cx} ${a.b}V${b.t}`:`M${cx} ${a.t}V${b.b}`}
   else if(g.ax=='e'){const q=/^[qj]2$/.test(B2)&&rc[B2+'a']&&rc[B2+'b']?Math.min(rc[B2+'a'].t,rc[B2+'b'].t)-14:B2=='j7'?$('#z-j-upd').offsetTop-13:b.t-22;const s=b.x<a.x?-1:1;d=Math.abs(a.x-b.x)<18?`M${a.x} ${a.b}V${b.t-3}`:`M${a.x} ${a.b}V${q-8}Q${a.x} ${q} ${a.x+s*8} ${q}H${b.x-s*8}Q${b.x} ${q} ${b.x} ${q+8}V${b.t-3}`}
   else if((dn||up)&&rc.handoff&&rc.handoff.t>(dn?a:b).b){const c=dn?b:a,q=rc.handoff.t-(dn?40:54),e=c.l-(dn?9:18),x=(dn?a:b).x+(dn?26:-26),Y=(dn?a:b).b;x1=dn?e:x-190;x2=x;y1=y2=q+(dn?13:-9);
    d=dn?`M${x} ${Y}V${q-8}Q${x} ${q} ${x-8} ${q}H${e+8}Q${e} ${q} ${e} ${q+8}V${c.y-8}Q${e} ${c.y} ${e+6} ${c.y}H${c.l-2}`:`M${c.l} ${c.y}H${e+8}Q${e} ${c.y} ${e} ${c.y-8}V${q+8}Q${e} ${q} ${e+8} ${q}H${x-8}Q${x} ${q} ${x} ${q-8}V${Y+3}`}
@@ -514,7 +531,7 @@ function draw(){if(innerWidth<900)return;const m=map.getBoundingClientRect();svg
   p.setAttribute('d',d);p.nextSibling.setAttribute('d',d);const t=$('text',g);if(t){t.setAttribute('x',(x1+x2)/2);t.setAttribute('y',(y1+y2)/2-(hz?8:-4))}
   if(sel?.w==g.dataset.w){const L=p.getTotalLength(),q=[p.getPointAtLength(0),p.getPointAtLength(L)];ends.forEach((c,n)=>{c.style.left=q[n].x+'px';c.style.top=q[n].y+'px'})}}
  for(const c of ends)c.hidden=!editOn||!sel?.w}
-let until=0;const loop=()=>{draw();if(performance.now()<until)requestAnimationFrame(loop)},kick=()=>{const on=performance.now()<until;until=performance.now()+480;if(!on)requestAnimationFrame(loop)};
+let until=0,late=[];map.addEventListener('transitionend',()=>draw());const loop=()=>{draw();if(performance.now()<until)requestAnimationFrame(loop)},kick=()=>{late.forEach(clearTimeout);late=[560,1000].map(t=>setTimeout(draw,t));const on=performance.now()<until;until=performance.now()+480;if(!on)requestAnimationFrame(loop)};
 const lit=id=>{svg.classList.toggle('hot',!!id);for(const g of gs)g.classList.toggle('lit',!!id&&(g.dataset.a==id||g.dataset.b==id))};
 // ---- put the saved state on the page
 const wide=()=>innerWidth>=900;
