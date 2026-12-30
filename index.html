@@ -191,6 +191,14 @@ body.simple #bar .f i.k{border-color:#8d879b}
 .allag{display:block;position:relative;z-index:3;margin:0 0 18px;min-height:48px;padding:0 24px;border-radius:14px;border:0;background:#17151f;color:#fff;font-weight:700;font-size:16px}.allag:hover{background:#5b45d6}
 .dep .bigb .more{display:none}.dep .bigb .head{padding:14px 38px 14px 16px}.dep .bigb .head b{font-size:18px}.dep .bigb .head::after{display:block;right:16px;top:22px;border-color:var(--cl)}.dep:not(.shut) .bigb .head::after{rotate:225deg}
 @media(max-width:899px){.v2 .bot:not(.open):not(.writing){margin-left:0}}
+
+/* opened small bubbles carry their process color; bigger brain */
+.v2 .clu .sat.open:not(.dyed){background:color-mix(in srgb,var(--cl) 13%,#fff);border-width:2.6px;box-shadow:0 12px 30px color-mix(in srgb,var(--cl) 30%,transparent)}
+.v2 .clu .sat.star.open:not(.dyed){border-width:4px;background:linear-gradient(#e6f5f0,#e6f5f0) padding-box,conic-gradient(from var(--an),#0c7c6b,#ffd84d,#e0659a,#5b45d6,#1a66d9,#0c7c6b) border-box}
+.v2 .sat.open>.head{background:color-mix(in srgb,var(--cl) 24%,#fff);border-radius:17px 17px 0 0;margin-bottom:10px}.v2 .sat.open .head em,.v2 .sat.open .head>span:not(.tags){color:#3d3551}
+.v2 .sat.open .more li::marker{color:var(--cl);font-weight:700}
+.cyl.bigb .brainy{width:172px;height:172px;margin:2px auto 12px;fill:#ff9fc6;stroke:#b3124f}.cyl.bigb .brainy .r{fill:#ff7fb2}
+.col{display:contents}@media(min-width:900px){.side .clu>.col{display:grid;gap:18px;align-content:start}.side .clu>.col.l{grid-area:1/1/3/2}.side .clu>.col.r{grid-area:1/3/3/4}}
 </style></head><body>
 <header><div><h1>How our AI-powered business fits together</h1><p>Draft for review, December 30, 2026. Built from our calls, Martin’s HQ doc, three training videos and the second brain workshop. Click a box to open it. Point at a box to see what it connects to. On a computer, press “Edit the map” to change anything.</p></div>
 <ol class="steps"><li class="on"><b>1. Map it</b>We are here</li><li><b>2. Cut it down</b>Keep only what we need</li><li><b>3. Choose tools</b>Nothing is chosen yet</li></ol></header>
@@ -461,7 +469,7 @@ const xtra=(id,d)=>{let h='';const row=(t,c,a)=>a?.length?`<div class="wire ${c}
 for(const z of Q)for(const c of z.n){Y[c[0]]??='';for(const s of c[6])if(/ agent$/i.test(s[2]))Y[s[0]]='agent'}Y.q11=Y.j11='agent';
 for(const z of Q)for(const c of z.n){VW.push(...(c[5].dep?c[6].slice(0,1):c[6]).map((s,n)=>({i:'r'+s[0],a:c[0],b:s[0],c:CK[c[0]]||z.z,l:'',f:'r',fix:1})))}
 hx=900;
-map.insertAdjacentHTML('beforeend',Q.map(z=>`<section class="zone v2 ${z.v?'v3':''} ${z.id} ${z.shut?'shut':''}" id="z-${z.id}" style="--z:${z.z};--zt:${z.z};--f:${z.f}"><h2><span class="when">${z.when}</span>${he('span',z.t,'class="tl"')}<button class="fold" id="f-${z.id}" aria-expanded="${!z.shut}">${z.shut?'Show':'Hide'}</button></h2>${he('p',z.p)}${z.c=='team'?'<button class="allag" aria-expanded="false">Show all agents</button>':''}<div class="body ${z.c}">${z.n.map(c=>`<div class="clu ${c[0]} ${c[5].c||''} ${c[5].dep?'dep shut':''}" style="--cl:${CK[c[0]]||z.z}" data-n="${c[6].length}">${card([...c.slice(0,6),'bigb '+(c[5].x||'')+(c[0]=='q1'?' star':/^[qj]11$/.test(c[0])?' boss':'')])}${c[6].map(s=>card([...s,'sat'+(Y[s[0]]=='agent'?' bot':s[0]=='j1c'?' star':'')])).join('')}</div>`).join('')}</div></section>`).join(''));
+map.insertAdjacentHTML('beforeend',Q.map(z=>`<section class="zone v2 ${z.v?'v3':''} ${z.id} ${z.shut?'shut':''}" id="z-${z.id}" style="--z:${z.z};--zt:${z.z};--f:${z.f}"><h2><span class="when">${z.when}</span>${he('span',z.t,'class="tl"')}<button class="fold" id="f-${z.id}" aria-expanded="${!z.shut}">${z.shut?'Show':'Hide'}</button></h2>${he('p',z.p)}${z.c=='team'?'<button class="allag" aria-expanded="false">Show all agents</button>':''}<div class="body ${z.c}">${z.n.map(c=>`<div class="clu ${c[0]} ${c[5].c||''} ${c[5].dep?'dep shut':''}" style="--cl:${CK[c[0]]||z.z}" data-n="${c[6].length}">${card([...c.slice(0,6),'bigb '+(c[5].x||'')+(c[0]=='q1'?' star':/^[qj]11$/.test(c[0])?' boss':'')])}${(R=>z.c=='side'&&c[6].length==4?`<div class="col l">${R(c[6].slice(0,2))}</div><div class="col r">${R(c[6].slice(2))}</div>`:R(c[6]))(L=>L.map(s=>card([...s,'sat'+(Y[s[0]]=='agent'?' bot':s[0]=='j1c'?' star':'')])).join(''))}</div>`).join('')}</div></section>`).join(''));
 const svg=$('#wires'),BUILT=$$('.card');let TAB=2;try{const t=+localStorage['map:tab3'];if(t)TAB=t}catch{}
 map.dataset.tab=TAB;document.body.classList.toggle('simple',TAB>1);const tabOf=c=>c.closest('.v3')?3:c.closest('.v2')?2:1,inTab=c=>tabOf(c)==TAB;let cards=BUILT;
 const DEF={};for(const e of $$('[data-e]'))DEF[e.dataset.e]=e.innerHTML;for(const id in DT)DEF[id+'.tools']=DT[id].join(', ');
