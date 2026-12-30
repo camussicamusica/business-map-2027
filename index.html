@@ -142,15 +142,44 @@ footer{padding-block:26px 90px;color:var(--mut);font-size:14px}footer p{max-widt
 .card.theirs{outline:4px solid #ffc83d;outline-offset:4px;transition:outline-color .4s}
 #who{border:0;border-radius:18px;padding:24px;width:min(420px,calc(100vw - 32px));color:var(--ink)}#who::backdrop{background:#17151fa6}#who h2{margin:0 0 6px;font-size:23px}#who p{margin:0 0 16px}#wn{display:grid;gap:9px}#wn button{min-height:50px;border-radius:12px;border:1.500px solid #cfc7e6;background:#fff;font-weight:700;font-size:17px}#wn button:hover,#wn [aria-pressed=true]{background:#5b45d6;border-color:#5b45d6;color:#fff}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#wires circle{display:none}}
+/* version 2 tab */
+#tabs{max-width:1320px;margin:auto;padding:0 max(16px,2.4vw) 14px;display:flex;gap:8px;flex-wrap:wrap}#tabs button{min-height:48px;padding:0 20px;border-radius:14px;border:2px solid #cfc8df;background:#fff;font-weight:700;font-size:16px}#tabs button:hover{border-color:var(--ink)}#tabs [aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+#map[data-tab="2"]>.zone:not(.v2),#map[data-tab="1"]>.zone.v2{display:none}
+.clu{display:grid;gap:14px;align-content:start}.nm{display:flex;gap:8px;align-items:center;margin-bottom:8px}.nm i{font:800 15px/1 var(--mono);width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none}
+.nm u{text-decoration:none;font:700 12px/1 var(--mono);padding:5px 8px;border-radius:7px}.py-g{background:#d3f1e9;color:#07574b}.py-p{background:#e4defd;color:#3d2ba6}.py-u{background:#e6e2ec;color:#46415a}
+.bigb{border-width:2.6px}.bigb .head{padding:14px 16px 6px;cursor:default}.bigb .head::after{display:none}.bigb .head b{font-size:20px;letter-spacing:-.02em}.bigb .head>span:not(.tags){font-size:14.5px}.bigb>.more{grid-template-rows:1fr;visibility:visible}.bigb .more section{padding:4px 16px 14px;font-size:14.5px}
+.sat{border-width:1.6px;border-radius:20px}.sat .head{padding:10px 32px 10px 13px;border-radius:20px}.sat .head b{font-size:14.5px}.sat .head>span:not(.tags){font-size:13px}.sat:not(.open):not(.writing) .head em{display:none}.sat .head::after{right:14px;top:16px;width:7px;height:7px}.sat .meta{margin-bottom:5px}
+.cyl.bigb .head{padding:74px 24px 4px}.cyl.bigb .nm{justify-content:center}.cyl.bigb .more section{padding:4px 28px 44px;text-align:center}
+.wire{position:relative;margin-top:10px;padding-left:16px;border-left:2.4px dotted var(--wc);display:flex;flex-wrap:wrap;gap:6px}.wire h4{width:100%;margin:0!important;font-size:12.5px!important;color:var(--wc)!important}.wire.v1{--wc:#8a6100}.wire.ag{--wc:#1a66d9}.wire.to{--wc:#0c7c6b}
+.wire button{position:relative;min-height:34px;padding:4px 11px;border-radius:10px;border:1.5px solid var(--wc);background:#fff;font-weight:600;font-size:13px;text-align:left}.wire button:hover{background:color-mix(in srgb,var(--wc) 12%,#fff)}
+#old{border:0;border-radius:18px;padding:20px;width:min(560px,calc(100vw - 32px));max-height:84dvh;overflow:auto;color:var(--ink)}#old::backdrop{background:#17151f99}#old h2{margin:0 0 4px;font-size:22px}#old .sub{margin:0 0 4px;color:var(--mut)}#old .src{font:700 12.5px var(--mono);color:#8a6100;margin:0 0 12px}#old .end2{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}#old .end2 button{min-height:44px;padding:0 16px;border-radius:11px;border:1.5px solid #cfc8df;background:#fff;font-weight:600}#old .end2 .go{background:var(--pur);border-color:var(--pur);color:#fff}
+.flash{animation:fl 1.8s ease-out!important}@keyframes fl{0%,60%{box-shadow:0 0 0 6px #ffc83d}to{box-shadow:0 0 0 0 #ffc83d00}}
+@media(max-width:899px){.v2 .sat{margin-left:22px}.v2 .body{gap:30px}}
+@media(prefers-reduced-motion:reduce){.flash{outline:5px solid #ffc83d}}
+@media(min-width:900px){
+ .side .clu{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:18px 40px}.side .bigb{grid-area:1/2/3/3}
+ .side .clu>:nth-child(2){grid-area:1/1}.side .clu>:nth-child(3){grid-area:2/1}.side .clu>:nth-child(4){grid-area:1/3}.side .clu>:nth-child(5){grid-area:2/3}
+ .loop{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(6,auto);gap:24px 52px;padding-top:22px}.loop .clu{grid-row:span 3;grid-template-rows:subgrid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 26px}
+ .loop .bigb,.run .bigb{grid-column:1/-1;grid-row:2}.loop .q2,.loop .q3,.loop .q4{grid-row:1/4}.loop .q5{grid-area:4/3/7/4;margin-top:18px}.loop .q6{grid-area:4/1/7/2;margin-top:18px}
+ .loop :is(.q2,.q3,.q4)>:nth-child(2),.loop :is(.q2,.q3,.q4)>:nth-child(3){grid-row:1;align-self:end}.loop :is(.q2,.q3,.q4)>:nth-child(4){grid-area:3/1}
+ .loop :is(.q5,.q6)>:nth-child(2){grid-area:1/1;align-self:end}.loop :is(.q5,.q6)>:nth-child(3),.loop :is(.q5,.q6)>:nth-child(4){grid-row:3}
+ .pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 44px}.pair .clu{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto;gap:24px 22px}.pair .bigb{grid-column:1/-1;grid-row:2}.pair .clu>:nth-child(2),.pair .clu>:nth-child(3){grid-row:1;align-self:end}.pair .clu>:nth-child(4),.pair .clu>:nth-child(5){grid-row:3}
+ .run{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,auto);gap:24px 52px}.run .clu{grid-row:span 3;grid-template-rows:subgrid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 22px}.run .clu>:nth-child(2),.run .clu>:nth-child(3){grid-row:1;align-self:end}.run .clu>:nth-child(4),.run .clu>:nth-child(5){grid-row:3}
+ .team{grid-template-columns:repeat(5,minmax(0,1fr));gap:40px 18px}.team .q11{grid-column:1/-1;justify-self:center;width:min(460px,100%)}.team .clu{gap:22px}.team .ag0{border-left:3px dotted #8d879b;padding-left:16px}
+ .late{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#wires .ray{stroke-width:2.4;opacity:.55}#wires .nohit{pointer-events:none}
+.v2 .card{animation:none}.from{margin-top:8px}.from summary{cursor:pointer;font-weight:600;font-size:13px;color:#8a6100;min-height:28px;display:list-item;padding:3px 0}.from .wire{margin-top:4px}.from .wire h4{display:none}.cyl .from .wire{border:0;padding:0;justify-content:center}.cyl .from summary{list-style-position:inside}
+.dep.shut .sat{display:none}.dep .bigb,.dep .bigb .head{cursor:pointer}.dep .head em{margin-bottom:2px}.depb{min-height:40px;width:100%;border-radius:10px;border:1.5px solid #1a66d9;background:#eef4ff;font-weight:700;font-size:14px;color:#0f479b}.depb:hover{background:#dbe8ff}
 </style></head><body>
-<header><div><h1>How our AI-powered business fits together</h1><p>Version 8, draft for review, December 30, 2026. Built from our calls, Martin’s HQ doc, three training videos and the second brain workshop. Click a box to open it. Point at a box to see what it connects to. On a computer, press “Edit the map” to change anything.</p></div>
+<header><div><h1>How our AI-powered business fits together</h1><p>Draft for review, December 30, 2026. Built from our calls, Martin’s HQ doc, three training videos and the second brain workshop. Click a box to open it. Point at a box to see what it connects to. On a computer, press “Edit the map” to change anything.</p></div>
 <ol class="steps"><li class="on"><b>1. Map it</b>We are here</li><li><b>2. Cut it down</b>Keep only what we need</li><li><b>3. Choose tools</b>Nothing is chosen yet</li></ol></header>
+<div id="tabs" role="tablist" aria-label="Versions of the map"><button role="tab" data-tab="2" aria-selected="true">Version 2 simplified</button><button role="tab" data-tab="1" aria-selected="false">Version 1, the full map</button></div>
 <div id="bar"><div id="barin"></div></div>
 <main id="map"></main>
 <footer><p>Small tags are tools. A solid tag was named by Martin, and a dashed tag is our suggestion.</p><p>Changes are kept only in the browser where you make them. To keep or share them, press “Save a copy”.</p><p>Video 1 is “Build a 1-Person Business with AI Agents”. Video 2 is “AI Agents are too good at marketing now”. Video 3 is “How to go viral”. The workshop is Pareto Talent’s Second Brain Workshop, May 21, 2026.</p></footer>
 <dialog id="big-shot" aria-label="Enlarged screenshot"><div class="bar"><p id="sc"></p><button id="sx">Close</button></div><div class="pic"><img id="si" alt=""></div></dialog>
 <div id="tour" role="dialog" aria-label="Walk-through"><b id="tt"></b><p id="tp"></p><div><button id="bk">Back</button><button id="nx">Next</button><button id="cl">Close</button><span id="tn"></span></div></div>
-<div id="dock" hidden><div id="dk"></div><p id="hint"></p></div><dialog id="demo" aria-labelledby="dt"><div class="bar"><h2 id="dt"></h2><button id="dx">Close</button></div><div id="dv"></div></dialog><dialog id="log" aria-label="List of changes"><div class="bar"><h2>What changed</h2><button id="lc">Copy for Google Sheets</button><button id="lx">Close</button></div><div class="tb"><table id="lt"></table></div></dialog>
+<dialog id="old" aria-labelledby="oh"><h2 id="oh"></h2><p class="sub" id="os"></p><p class="src" id="oc"></p><div class="more" style="display:block;visibility:visible"><section id="od" style="padding:0"></section></div><div class="end2"><button class="go" id="om">See it on the full map</button><button id="ox">Close</button></div></dialog><div id="dock" hidden><div id="dk"></div><p id="hint"></p></div><dialog id="demo" aria-labelledby="dt"><div class="bar"><h2 id="dt"></h2><button id="dx">Close</button></div><div id="dv"></div></dialog><dialog id="log" aria-label="List of changes"><div class="bar"><h2>What changed</h2><button id="lc">Copy for Google Sheets</button><button id="lx">Close</button></div><div class="tb"><table id="lt"></table></div></dialog>
 <dialog id="tdl" aria-labelledby="tdh"><h2 id="tdh"></h2><p>Dashed tags are our suggestions. Untick the box when a tool is confirmed.</p><ul id="tdu"></ul><form id="tdf"><input id="tdi" list="tdo" maxlength="40" autocomplete="off" aria-label="New tool" placeholder="Add a tool"><datalist id="tdo"></datalist><button>Add</button></form><div class="tdend"><button class="go" id="tdx">Done</button></div></dialog><dialog id="who" aria-labelledby="wh"><h2 id="wh">Who is editing?</h2><p>Your name goes next to each change you make.</p><div id="wn"></div></dialog><script id="sheet" type="application/json">null</script>
 <script id="saved" type="application/json">{"id":"v7"}</script>
 <script>window.__base="<!DOCTYPE html>\n"+document.documentElement.outerHTML;{
@@ -285,10 +314,96 @@ const YN={agent:['Agent',sv(rob)],person:['Person',sv(per)],both:['Person + agen
 const chip2=x=>{const n=x.replace('*',''),l=TL[n]||['',''];return `<li>${l[0]?`<a href="${l[0]}" target="_blank" rel="noopener">${n}</a>`:`<b>${n}</b>`}${l[1]?': '+l[1]:''}${x.endsWith('*')?' <i>(our suggestion)</i>':''}</li>`};
 const li=a=>a.map(x=>`<li>${x}</li>`).join('');
 const BR='<svg class="brainy" viewBox="0 0 24 24" aria-hidden="true"><g class="l"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.770 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/></g><g class="r"><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.770 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/></g><path class="n" d="M15 13a4.500 4.500 0 0 1-3-4 4.500 4.500 0 0 1-3 4M17.599 6.500a3 3 0 0 0 .399-1.375M6.003 5.125A3 3 0 0 0 6.401 6.500M3.477 10.896a4 4 0 0 1 .585-.396M19.938 10.500a4 4 0 0 1 .585.396M6 18a4 4 0 0 1-1.967-.516M19.967 17.484A4 4 0 0 1 18 18"/></svg>';
-const DT={};const card=([id,k,t,s,src,d={},x=''])=>(DT[id]??=d.t||[],`<article class="card ${k} ${x} ${FL[id]?'fl-'+FL[id]:''}" id="${id}" data-k="${k}" style="--i:${i++}">${d.men?'<div class="men">'+['Martin','Sofia','Esteban'].map(n=>`<div><svg viewBox="0 0 30 40"><circle cx="15" cy="8" r="6"/><path d="M15 14v13M5 20h20M15 27l-8 11M15 27l8 11"/></svg><br>${n}</div>`).join('')+'</div>':''}<div class="head" role="button" tabindex="0" id="b-${id}" aria-expanded="false" aria-controls="m-${id}"><div class="meta"><i class="ty"></i>${FL[id]?`<i class="flag" role="button" tabindex="0" aria-expanded="false" title="Why?">${FN[FL[id]]} <u>?</u></i>`:''}</div>${FL[id]?`<p class="whyp" hidden>${WHY[id]}</p>`:''}${id=='brain'?BR:''}<b data-e="${id}.t" data-ph="Name">${t}</b><span data-e="${id}.s" data-ph="One short line">${s}</span><em><i class="kp"></i><i data-e="${id}.src" data-ph="Who said it, when">${src}</i></em><span class="tags"></span></div>${d.demo?`<button class="try" data-demo="${d.demo}">${d.demo=='site'?'Try the example website':'Try the example launch'}</button>`:''}<div class="more" id="m-${id}"><div><section><div class="txt" data-e="${id}.d" data-rich="1" data-ph="Write the details here">${d.p?`<p>${d.p}</p>`:''}${d.ol?`<ol>${li(d.ol)}</ol>`:''}${d.ul?`<ul>${li(d.ul)}</ul>`:''}${d.ask?`<h4>Ask Martin</h4><ul>${li(d.ask)}</ul>`:''}</div><div class="tbx"></div>${d.img?`<button class="shot" aria-label="Enlarge: ${d.cap}"><img src="${IMG[d.img]}" alt="${d.cap}"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>Enlarge</i></button><small>${d.cap}</small>`:''}</section></div></div></article>`);
+const xq=(id,d)=>/^(q|ag)\d/.test(id)?xtra(id,d):'';const DT={};const card=([id,k,t,s,src,d={},x=''])=>(DT[id]??=d.t||[],`<article class="card ${k} ${x} ${FL[id]?'fl-'+FL[id]:''}" id="${id}" data-k="${k}" style="--i:${i++}">${d.men?'<div class="men">'+['Martin','Sofia','Esteban'].map(n=>`<div><svg viewBox="0 0 30 40"><circle cx="15" cy="8" r="6"/><path d="M15 14v13M5 20h20M15 27l-8 11M15 27l8 11"/></svg><br>${n}</div>`).join('')+'</div>':''}<div class="head" role="button" tabindex="0" id="b-${id}" aria-expanded="false" aria-controls="m-${id}">${d.n?`<div class="nm"><i>${d.n}</i><u class="py-${d.pay}">${PAY[d.pay]}</u></div>`:''}<div class="meta"><i class="ty"></i>${FL[id]?`<i class="flag" role="button" tabindex="0" aria-expanded="false" title="Why?">${FN[FL[id]]} <u>?</u></i>`:''}</div>${FL[id]?`<p class="whyp" hidden>${WHY[id]}</p>`:''}${id=='brain'?BR:''}<b data-e="${id}.t" data-ph="Name">${t}</b><span data-e="${id}.s" data-ph="One short line">${s}</span><em><i class="kp"></i><i data-e="${id}.src" data-ph="Who said it, when">${src}</i></em><span class="tags"></span></div>${d.demo?`<button class="try" data-demo="${d.demo}">${d.demo=='site'?'Try the example website':'Try the example launch'}</button>`:''}<div class="more" id="m-${id}"><div><section><div class="txt" data-e="${id}.d" data-rich="1" data-ph="Write the details here">${d.p?`<p>${d.p}</p>`:''}${d.ol?`<ol>${li(d.ol)}</ol>`:''}${d.ul?`<ul>${li(d.ul)}</ul>`:''}${d.e?`<p>${d.e}</p>`:''}${d.ask?`<h4>Ask Martin</h4><ul>${li(d.ask)}</ul>`:''}</div><div class="tbx"></div>${xq(id,d)}${d.img?`<button class="shot" aria-label="Enlarge: ${d.cap}"><img src="${IMG[d.img]}" alt="${d.cap}"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>Enlarge</i></button><small>${d.cap}</small>`:''}</section></div></div></article>`);
 let hx=0;const he=(tag,txt,c='')=>`<${tag} ${c} data-e="x${hx++}">${txt}</${tag}>`;
 map.innerHTML='<svg id="wires" aria-hidden="true"></svg>'+Z.map(z=>`<section class="zone ${z.id} ${z.half?'half':''}" id="z-${z.id}" style="--z:${z.z};--zt:${z.zt||z.z};--f:${z.f}"><h2><span class="when" ${z.zt?`style="background:${z.zt}"`:''}>${z.when}</span>${he('span',z.t,'class="tl"')}<button class="fold" id="f-${z.id}" aria-expanded="true">Hide</button></h2>${he('p',z.p)}<div class="body">${(z.g||[]).map(g=>`<div class="grp ${g.c}">${g.h?he('h3',g.h):''}${g.band?'<div class="band" aria-hidden="true"><span>Idea: Sofia + Esteban</span><span>Idea: Sofia + Esteban</span></div>':''}${g.n.map(card).join('')}</div>`).join('')}${z.lists?'<div class="lists">'+z.lists.map(([k,t,s,a])=>`<div class="${k}">${he('h3',t)}${he('p',s)}<ul>${a.map(([b,c])=>`<li>${he('b',b)}${he('span',c)}</li>`).join('')}</ul></div>`).join('')+'</div>':''}</div></section>`).join('');
-const svg=$('#wires'),BUILT=$$('.card');let cards=BUILT;
+// ---- Version 2 simplified: its own zones, drawn with the same bubbles
+const PAY={g:'Client gets it',p:'Client pays for it',u:'For us'};
+const Q=[
+{id:'q-start',when:'Once',t:'The start',p:'Every client begins here.',z:'#0c7c6b',f:'#f1fbf8',c:'side',n:[
+ ['q1','said','The playbook','The plan every client buys first','Call, Dec 30',{n:1,pay:'g',ol:['Free 30-minute call, to see if we fit','First 90-minute call: we ask, they answer','We research and write the plan','Second 90-minute call: they correct it','Final plan, with a price to work with us'],e:'The client keeps the plan, the recordings and the research.'},[
+  ['q1a','said','Ideal customer','Who the client wants to reach','Call, Dec 30 · Esteban, Dec 29',{p:'A real person, not a category. For Chit Chats: people who make things at home and sell them online.',v1:['icp'],go:['ag2b']}],
+  ['q1b','said','Martin’s six questions','How the customer really feels','Call, Dec 30',{ol:['What do they need most?','What do they want most?','What is their biggest fear?','What do they deeply desire?','What have they tried before?','What did they hate about it?'],e:'Martin would like about 30 customers to answer. Their own words then feed the ads and the content.'}],
+  ['q1c','said','Three ways to work','What the client can choose after the plan','HQ doc · Call, Dec 30',{ul:['Playbook: they run it themselves.','Partnership: we do it together.','Takeover: we do it all.'],v1:['s5']}],
+  ['q1d','said','Map of their business','A map like this one, for each client','Calls, Dec 28 and 30',{p:'Martin wants every client to get one as part of the playbook.'}]]]]},
+{id:'q-week',when:'Every week',t:'The loop',p:'What we learn at the end picks the next topics.',z:'#5b45d6',f:'#f8f6ff',c:'loop',n:[
+ ['q2','ours','Topics','What we will talk about','Our first draft',{n:2,pay:'p',ol:['Agents look for topics','They suggest 10','A person picks 3'],v1:['s1','w2','l3']},[
+  ['q2a','ours','Research agent','News, studies, interviews','Sofia, calls Dec 29',{p:'Clients don’t pay for research on its own. It is for us, and it feeds everything after it.',v1:['research','w1','r1'],go:['ag2c']}],
+  ['q2b','ours','What the audience says','Comments, reviews, Reddit, sales questions','Based on Video 2, 25:10',{p:'The questions people already ask are topics waiting to be answered.',v1:['f3']}],
+  ['q2c','ours','What works for others','Creators, competitors and good ads','Based on Video 3, 9:58',{p:'We look at what is taking off, and at a library of good examples.',v1:['f4','r5']}]]],
+ ['q3','said','Scripts','What to say, in the client’s voice','HQ doc · Call, Dec 30',{n:3,pay:'p',ol:['We take the topics a person picked','The Script agent chooses a hook and writes','The Checking agent reviews it','A person says yes before anyone films'],e:'Checking the script this early is our idea. Fixing a script is quicker than filming again.',v1:['script']},[
+  ['q3a','ours','The client’s voice','How they really talk','Esteban and Sofia',{p:'Learned from their calls and past videos, and kept in the brain.',v1:['f2'],to:['q8']}],
+  ['q3b','said','Hooks','The first seconds that stop people','Call, Dec 28',{p:'Martin wants a library of hooks, sorted by type: talking videos, carousels, memes and written posts.',go:['ag3a']}],
+  ['q3c','said','Script agent','Writes the first version','HQ doc',{p:'It reads the client’s voice, the topic and the hooks before writing.',go:['ag3a']}]]],
+ ['q4','said','Content','Scripts become finished pieces','HQ doc · Call, Dec 28',{n:4,pay:'p',ul:['Film it, when there is a person on camera','Or make it with AI','Edit: cuts, graphics, captions'],v1:['produce','edit','small','w6']},[
+  ['q4a','said','Videos','The client films, or we use AI','Call, Dec 28',{p:'Today Martin’s editors do this work. The client gets the script and just shows up and talks.',v1:['r2'],go:['ag3c']}],
+  ['q4b','said','Carousels','Lists, stories, brand pieces','Calls, Dec 28 and 30',{p:'Martin wants a “carousel factory”: a clear process and a skill for each type.',go:['ag3b']}],
+  ['q4c','said','Stories','A few steps that promote each post','Call, Dec 28',{p:'Martin’s idea: every time a client posts, they also get a short set of stories to share.',go:['ag3c']}]]],
+ ['q5','said','Check','Nothing goes out without a yes','Kick-off call, Dec 28',{n:5,pay:'u',ol:['The Checking agent looks first','One of us says yes','The client says yes']},[
+  ['q5a','ours','Checking agent','8 out of 10 or more goes forward','Sofia and Esteban · Video 2, 43:40',{p:'Less than 8 goes back with the reason. It learns from good and bad examples.',v1:['gate','f6','w4','l1'],go:['ag5']}],
+  ['q5b','ours','One of us','The final word inside the team','Our first draft',{p:'One named person, so nobody wonders who approves.',v1:['w5']}],
+  ['q5c','said','The client','Client work is always confirmed first','Kick-off call, Dec 28',{p:'Their yes is separate from ours. They can give it in the portal, which is our idea.',v1:['yes','w7'],to:['q7']}]]],
+ ['q6','said','Publish, results','Post it, then learn from it','HQ doc · Calls, Dec 28 and 29',{n:6,pay:'p',ol:['We post on the client’s accounts','We read the numbers','What worked picks the next topics'],v1:['pub']},[
+  ['q6a','ours','Publishing agent','Posts what has a yes','Our idea',{p:'It only publishes approved work.',v1:['publish'],go:['ag4a']}],
+  ['q6b','ours','Results agent','Reads the numbers','Based on Video 3, 40:20',{p:'It compares the results with what we promised, and saves what worked.',v1:['results','w8','l4','f5'],go:['ag4b']}],
+  ['q6c','said','Which posts bring clients','Not only views and followers','Esteban and Martin, Dec 28',{p:'Esteban asked for it and Martin agreed we need it. How to track it is still open.'}]]]]},
+{id:'q-on',when:'Always on',t:'What stays open all the time',p:'The client sees the portal. We use the brain.',z:'#c02a5f',f:'#fff7fa',c:'pair',n:[
+ ['q7','said','The client portal','One place for everything we do together','Calls, Dec 28 and 30',{n:7,pay:'g',ul:['Their plan, scripts, videos and files','A dashboard with their numbers','Their to-dos, and what waits for their yes','A place for feedback and help (our idea)'],ask:['Do we build it, or use Slack, HubSpot or Google Drive?']},[
+  ['q7a','said','Client relations','Every client’s history','Call, Dec 29',{p:'It shows in the portal and is saved in the brain. Whether we build or buy a tool for it can wait: we have four clients.',v1:['rel'],go:['ag1a']}],
+  ['q7b','said','Customer service','They ask for help here','Call, Dec 29',{p:'It starts as one simple inbox and grows from there.',v1:['cs'],go:['ag1a']}],
+  ['q7c','ours','What the client says','Feedback on each piece','Sofia, second call Dec 29',{p:'It goes to the brain, so the agents learn from it.',v1:['fb'],to:['q8']}]]],
+ ['q8','said','The brain','One memory for the whole business','Calls, Dec 29 and 30',{n:8,pay:'u',p:'Every agent reads it before working, and saves what it learned.',v1:['brain'],x:'cyl'},[
+  ['q8a','said','Client folders','One per client, inside the one brain','Call, Dec 30',{p:'Voice, audience, offer and research. Today: Martin DeSouza, Chit Chats, Sirio Berati and Kyle Ranieri.',v1:['f1','c1','c2','c3','c4']}],
+  ['q8b','ours','Approved and rejected work','With the reason','Sofia, calls Dec 29',{p:'A “no” stays with that client. It is never a rule for everyone.',v1:['approved','rejected','l2']}],
+  ['q8c','ours','Memory agent','Remembers every yes and no','Sofia and Esteban, Dec 29',{p:'It reminds the other agents before they repeat a mistake.',v1:['memo'],go:['ag8']}],
+  ['q8d','ask','Where it lives','Still to decide','Our proposal',{p:'Files in Google Drive, instructions in GitHub, all under one business account.',v1:['home','t3','inbox']}]]]]},
+{id:'q-run',when:'How we run it',t:'The team and the agents',p:'People decide. Agents do the repeated work.',z:'#1a66d9',f:'#f4f8ff',c:'run',n:[
+ ['q9','said','The three of us','We give direction and approve','Call, Dec 29',{n:9,pay:'u',v1:['people'],p:'The agents bring the work ready. We think, choose and say yes.'},[
+  ['q9a','said','Martin','Strategy and client calls','Call, Dec 30',{p:'He wants his day to be content, client calls and thinking, with the research already done.'}],
+  ['q9b','said','Sofia','Builds the system','Call, Dec 28',{p:'Who does what between Sofia and Esteban is not decided yet.'}],
+  ['q9c','said','Esteban','Builds the system','Call, Dec 28',{p:'Who does what between Sofia and Esteban is not decided yet.'}]]],
+ ['q10','said','One chat: Slack','Where we ask for everything','Call, Dec 29',{n:10,pay:'u',p:'Slack is Martin’s preference, not final.',v1:['slack','t1']},[]],
+ ['q12','said','Meetings to to-dos','Every call becomes tasks','Call, Dec 29',{n:12,pay:'u',p:'What we say on a call reaches the orchestrator without anyone retyping it.'},[
+  ['q12a','said','Agenda','Written before each meeting','Call, Dec 29',{p:'What we need to decide, and what is still open.',v1:['meet']}],
+  ['q12b','said','Recordings','Our calls and the clients’','Call, Dec 29',{p:'Each call becomes text the agents can read.',v1:['rec']}],
+  ['q12c','said','To-dos','Taken from the recordings','Call, Dec 29',{p:'Each one has a person or an agent.',v1:['act']}],
+  ['q12d','said','Projects','What is moving, what is stuck','Call, Dec 29',{p:'One place to see it all.',v1:['proj']}]]]]},
+{id:'q-agents',when:'Agents',t:'Four departments, and who works in each',p:'Click a department to see its agents. The list is our proposal.',z:'#1a66d9',f:'#eef4ff',c:'team',n:[
+ ['q11','ours','The orchestrator','Splits each request into jobs','Esteban, second call Dec 29',{n:11,pay:'u',p:'It gives each job to the right agent. Martin prefers few tools: Zapier or Make only with a strong reason.',v1:['orch','agents','t2']},[]],
+ ['ag1','ours','Clients','Department','Our proposal',{dep:1},[
+  ['ag1a','ours','Client agent','Reads feedback and help requests','Our proposal',{to:['q7a','q7b','q7c'],go:['ag1']}]]],
+ ['ag2','ours','Strategy','Department','Our proposal',{dep:1},[
+  ['ag2a','ours','Playbook agent','Prepares the plan','Sofia, call Dec 30',{p:'Trained on Martin’s own process, which he already has written down.',to:['q1'],go:['ag2']}],
+  ['ag2b','ours','Ideal customer agent','Defines who we want to reach','Sofia, Dec 30',{to:['q1a','q1b'],go:['ag2']}],
+  ['ag2c','ours','Research agent','Finds the topics','Sofia, calls Dec 29',{to:['q2a','q2b','q2c'],go:['ag2']}]]],
+ ['ag3','ours','Content','Department','Our proposal',{dep:1},[
+  ['ag3a','ours','Script agent','Chooses hooks and writes','Our proposal',{to:['q3b','q3c'],go:['ag3']}],
+  ['ag3b','ours','Carousel agent','Designs the carousels','Martin’s idea, Dec 28',{to:['q4b'],go:['ag3']}],
+  ['ag3c','ours','Production agent','Edits videos, makes stories','Our proposal',{to:['q4a','q4c'],go:['ag3']}]]],
+ ['ag4','ours','Publish and results','Department','Our proposal',{dep:1},[
+  ['ag4a','ours','Publishing agent','Posts approved work','Our proposal',{to:['q6a'],go:['ag4']}],
+  ['ag4b','ours','Results agent','Reads the numbers','Our proposal',{to:['q6b','q6c'],go:['ag4']}]]],
+ ['ag0','ours','For every department','Not a department','Our proposal',{dep:1},[
+  ['ag5','ours','Checking agent','Works at the Check','Sofia and Esteban, Dec 29',{to:['q5a']}],
+  ['ag8','ours','Memory agent','Works in the brain','Sofia and Esteban, Dec 29',{to:['q8c']}]]]]},
+{id:'q-later',when:'Later',t:'Off the main map for now',p:'Not lost: open one to see the original box.',z:'#625e70',zt:'#625e70',f:'#f3f1f7',c:'late',shut:1,n:[
+ ['q21','said','Martin’s later stages','He wants operations and client work first','Call, Dec 29',{v1:['site','launch','seo','ads','r3','r4']},[]],
+ ['q22','said','Services not mapped yet','From Martin’s doc','HQ doc',{v1:['s2','s3','s4']},[]],
+ ['q23','ours','Not needed in the first version','Our choice','Sofia, Dec 30',{v1:['factory','scout','cloud','handoff','big','l5']},[]]]}];
+// fixed arrows of this tab: they never enter the shared list, so an older open page cannot erase them
+const VW=[['q1','q2','#0c7c6b','e'],['q2','q3',P,''],['q3','q4',P,''],['q4','q5',P,''],['q5','q6',P,''],['q6','q2',T,''],['q9','q10','#1a66d9',''],['q10','q11','#1a66d9',''],['q12','q11','#1a66d9','e'],...['ag1','ag2','ag3','ag4'].map(x=>['q11',x,'#1a66d9','e'])].map(([a,b,c,f],n)=>({i:'q'+n,a,b,c,l:'',f,fix:1}));
+const nmV1=id=>{for(const z of Z)for(const g of z.g||[])for(const c of g.n)if(c[0]==id)return c[2];return id},nmQ={};for(const z of Q)for(const c of z.n){nmQ[c[0]]=c[2];for(const s of c[6])nmQ[s[0]]=s[2]}
+const xtra=(id,d)=>{let h='';const row=(t,c,a)=>a?.length?`<div class="wire ${c}"><h4>${t}</h4>${a.join('')}</div>`:'';
+ const b=(k,x,n)=>`<button data-${k}="${x}">${n}</button>`,dep=x=>/^ag\d$/.test(x)&&!/^ag[58]$/.test(x);
+ if(d.dep)return '<button class="depb" aria-expanded="false"></button>';h+=row(/^ag/.test(id)?'Department':'Agent that does it','ag',d.go?.map(x=>b('to',x,nmQ[x])));
+ h+=row(/^ag/.test(id)?'Where it works':'Goes to','to',d.to?.map(x=>b('to',x,nmQ[x])));
+ if(d.n&&d.v1)return h+`<details class="from"><summary>From ${d.v1.length} ${d.v1.length>1?'boxes':'box'} in Version 1</summary>${row('','v1',d.v1.map(x=>b('v1',x,nmV1(x))))}</details>`;return h+row('Comes from Version 1','v1',d.v1?.map(x=>b('v1',x,nmV1(x))))};
+for(const z of Q)for(const c of z.n){Y[c[0]]??='';for(const s of c[6])if(/ agent$/i.test(s[2]))Y[s[0]]='agent'}Y.q11='agent';
+for(const z of Q)for(const c of z.n){VW.push(...c[6].map((s,n)=>({i:'r'+s[0],a:c[0],b:s[0],c:z.z,l:'',f:'r',fix:1})))}
+hx=900;
+map.insertAdjacentHTML('beforeend',Q.map(z=>`<section class="zone v2 ${z.id} ${z.shut?'shut':''}" id="z-${z.id}" style="--z:${z.z};--zt:${z.z};--f:${z.f}"><h2><span class="when">${z.when}</span>${he('span',z.t,'class="tl"')}<button class="fold" id="f-${z.id}" aria-expanded="${!z.shut}">${z.shut?'Show':'Hide'}</button></h2>${he('p',z.p)}<div class="body ${z.c}">${z.n.map(c=>`<div class="clu ${c[0]} ${c[5].dep?'dep shut':''}" data-n="${c[6].length}">${card([...c.slice(0,6),'bigb '+(c[5].x||'')])}${c[6].map(s=>card([...s,'sat'])).join('')}</div>`).join('')}</div></section>`).join(''));
+const svg=$('#wires'),BUILT=$$('.card');let TAB=2;try{if(localStorage['map:tab']==1)TAB=1}catch{}
+map.dataset.tab=TAB;const inTab=c=>!!c.closest('.zone.v2')==(TAB==2);let cards=BUILT;
 const DEF={};for(const e of $$('[data-e]'))DEF[e.dataset.e]=e.innerHTML;for(const id in DT)DEF[id+'.tools']=DT[id].join(', ');
 // ---- saved state
 const SV=JSON.parse($('#saved').textContent),KEY='map5:'+SV.id;
@@ -313,13 +428,15 @@ $('#barin').innerHTML=`<button class="go" id="ed">Edit the map</button><span cla
 // ---- arrows
 let gs=[];
 function wires(){const mk=PAL.map(([c],n)=>`<marker id="h${n}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="stroke:none;fill:${c}"/></marker>`).join('');
- svg.innerHTML='<defs>'+mk+'</defs>'+S.w.map((w,n)=>`<g data-a="${w.a}" data-b="${w.b}" data-w="${w.i}"><path id="wire${n}" class="${/d/.test(w.f)?'dash':''} ${/s/.test(w.f)?'soft':''}" stroke="${w.c}" marker-end="url(#h${Math.max(0,PAL.findIndex(p=>p[0]==w.c))})"/><path class="hit"/>${/[sn]/.test(w.f)?'':`<circle r="4.500" fill="${w.c}"><animateMotion dur="${3+n%4*.6}s" begin="${-n*.7}s" repeatCount="indefinite"><mpath href="#wire${n}"/></animateMotion></circle>`}${w.l?`<text fill="${w.c==G?'#8a6100':w.c}"></text>`:''}</g>`).join('')+'<path id="tmp" stroke="#5b45d6"/>';
- gs=$$('g[data-w]',svg);S.w.forEach((w,n)=>{const t=$('text',gs[n]);if(t)t.textContent=w.l})}
+ const AW=[...S.w,...VW];svg.innerHTML='<defs>'+mk+'</defs>'+AW.map((w,n)=>`<g data-a="${w.a}" data-b="${w.b}" data-w="${w.i}"><path id="wire${n}" class="${/d/.test(w.f)?'dash':''} ${/s/.test(w.f)?'soft':''} ${/r/.test(w.f)?'ray':''}" stroke="${w.c}" ${/r/.test(w.f)?'':`marker-end="url(#h${Math.max(0,PAL.findIndex(p=>p[0]==w.c))})"`}/><path class="${w.fix?'nohit':'hit'}"/>${/[snr]/.test(w.f)?'':`<circle r="4.500" fill="${w.c}"><animateMotion dur="${3+n%4*.6}s" begin="${-n*.7}s" repeatCount="indefinite"><mpath href="#wire${n}"/></animateMotion></circle>`}${w.l?`<text fill="${w.c==G?'#8a6100':w.c}"></text>`:''}</g>`).join('')+'<path id="tmp" stroke="#5b45d6"/>';
+ gs=$$('g[data-w]',svg);gs.forEach((g,n)=>{g.ax=AW[n].fix?AW[n].f:''});S.w.forEach((w,n)=>{const t=$('text',gs[n]);if(t)t.textContent=w.l})}
 function draw(){if(innerWidth<900)return;const m=map.getBoundingClientRect();svg.setAttribute('width',m.width);svg.setAttribute('height',m.height);
  const rc={};for(const c of cards){const r=c.getBoundingClientRect();rc[c.id]=r.width?{l:r.left-m.left,r:r.right-m.left,t:r.top-m.top,b:r.bottom-m.top,x:(r.left+r.right)/2-m.left,y:(r.top+r.bottom)/2-m.top}:null}
  for(const g of gs){const a=rc[g.dataset.a],b=rc[g.dataset.b],p=g.firstChild;g.style.display=a&&b?'':'none';if(!a||!b)continue;let x1,y1,x2,y2,d;
   const hz=b.l-a.r>14||a.l-b.r>14;const A=g.dataset.a,B2=g.dataset.b,dn=A=='brain'&&B2=='icp'&&b.t>a.b,up=A=='results'&&B2=='brain'&&a.t>b.b;
-  if((dn||up)&&rc.handoff&&rc.handoff.t>(dn?a:b).b){const c=dn?b:a,q=rc.handoff.t-(dn?40:54),e=c.l-(dn?9:18),x=(dn?a:b).x+(dn?26:-26),Y=(dn?a:b).b;x1=dn?e:x-190;x2=x;y1=y2=q+(dn?13:-9);
+  if(g.ax=='r'){const cx=Math.max(a.l+16,Math.min(a.r-16,b.x)),cy=Math.max(a.t+16,Math.min(a.b-16,Math.min(b.y,b.t+40)));d=b.l>=a.r?`M${a.r} ${cy}H${b.l}`:b.r<=a.l?`M${a.l} ${cy}H${b.r}`:b.t>=a.b?`M${cx} ${a.b}V${b.t}`:`M${cx} ${a.t}V${b.b}`}
+  else if(g.ax=='e'){const q=B2=='q2'?rc.q2a.t-Math.max(14,0)-Math.max(0,rc.q2b.t<rc.q2a.t?rc.q2a.t-rc.q2b.t:0):b.t-22;const s=b.x<a.x?-1:1;d=Math.abs(a.x-b.x)<18?`M${a.x} ${a.b}V${b.t-3}`:`M${a.x} ${a.b}V${q-8}Q${a.x} ${q} ${a.x+s*8} ${q}H${b.x-s*8}Q${b.x} ${q} ${b.x} ${q+8}V${b.t-3}`}
+  else if((dn||up)&&rc.handoff&&rc.handoff.t>(dn?a:b).b){const c=dn?b:a,q=rc.handoff.t-(dn?40:54),e=c.l-(dn?9:18),x=(dn?a:b).x+(dn?26:-26),Y=(dn?a:b).b;x1=dn?e:x-190;x2=x;y1=y2=q+(dn?13:-9);
    d=dn?`M${x} ${Y}V${q-8}Q${x} ${q} ${x-8} ${q}H${e+8}Q${e} ${q} ${e} ${q+8}V${c.y-8}Q${e} ${c.y} ${e+6} ${c.y}H${c.l-2}`:`M${c.l} ${c.y}H${e+8}Q${e} ${c.y} ${e} ${c.y-8}V${q+8}Q${e} ${q} ${e+8} ${q}H${x-8}Q${x} ${q} ${x} ${q-8}V${Y+3}`}
   else if(A=='w4'&&B2=='w3'&&a.l>b.r){x1=a.x-34;x2=b.x;const q=Math.max(a.b,b.b)+30;y1=y2=q+14;d=`M${x1} ${a.b}V${q-10}Q${x1} ${q} ${x1-10} ${q}H${x2+10}Q${x2} ${q} ${x2} ${q-10}V${b.b+3}`}
   else if(hz){const s=b.l>a.r?1:-1;x1=s>0?a.r:a.l;x2=(s>0?b.l:b.r)-s*3;const lo=Math.max(a.t,b.t),hi=Math.min(a.b,b.b);
@@ -339,12 +456,12 @@ const toolsOf=id=>plain(txt(id+'.tools')).split(',').map(x=>x.trim()).filter(x=>
 function look(c){const id=c.id,tl=toolsOf(id).map(esc),tk=tl.join();if(c.dataset.tk!==tk){c.dataset.tk=tk;$('.tags',c).innerHTML=tl.map(chip).join('');$('.tbx',c).innerHTML=tl.length?'<h4 class="s">Tools in this box</h4><ul>'+tl.map(chip2).join('')+'</ul>':''}const k=S.kind[id]||c.dataset.k0,y=S.type[id]??Y[id]??'',col=S.col[id];c.classList.remove(...Object.keys(K));c.classList.add(k);c.dataset.k=k;
  c.classList.toggle('dyed',!!col);c.style.setProperty('--c',col||'');if(!col)c.style.removeProperty('--c');c.style.setProperty('--ct',col==G?'#8a6100':col||'');if(!col)c.style.removeProperty('--ct');
  const src=plain(txt(id+'.src')),show=S.kind[id]||['ask','ours','guess','new'].includes(k);$('.kp',c).textContent=show?K[k]+(src||editing==c?' · ':''):'';
- const e=$('.ty',c);e.innerHTML=y&&YN[y]?YN[y][1]+YN[y][0]:'';e.hidden=!(y&&YN[y]);$('.meta',c).hidden=e.hidden&&!$('.flag',c);c.classList.toggle('bare',!plain(txt(id+'.d'))&&!$('.shot,.more h4.s',c));c.hidden=!!S.del[id]}
+ const e=$('.ty',c);e.innerHTML=y&&YN[y]?YN[y][1]+YN[y][0]:'';e.hidden=!(y&&YN[y]);$('.meta',c).hidden=e.hidden&&!$('.flag',c);c.classList.toggle('bare',!plain(txt(id+'.d'))&&!$('.shot,.more h4.s,.wire',c));c.hidden=!!S.del[id]}
 function apply(){const was=new Set($$('.mine.open').map(c=>c.id));$$('.mine').forEach(c=>{ro.unobserve(c);c.remove()});
  for(const a of S.add){const h=document.createElement('div');h.innerHTML=card([a.id,'new','','','',{},'mine']);const c=h.firstChild;c.style.animation='none';($('#z-'+a.z)||$('#z-free')).append(c);bind(c);if(was.has(a.id))open(c,true)}
  cards=$$('.card');for(const e of $$('[data-e]')){const v=txt(e.dataset.e);if(e.innerHTML!=v)e.innerHTML=v}
  for(const c of cards){c.dataset.k0??=c.dataset.k;place(c);look(c)}
- for(const b of $$('.f')){const n=cards.filter(c=>!c.hidden&&c.dataset.k==b.dataset.k).length;$('span',b).textContent=`${K[b.dataset.k]} (${n})`;b.hidden=!n}
+ for(const b of $$('.f')){const n=cards.filter(c=>!c.hidden&&inTab(c)&&c.dataset.k==b.dataset.k).length;$('span',b).textContent=`${K[b.dataset.k]} (${n})`;b.hidden=!n}
  wires();room();if(editOn)heads(true);mark();kick()}
 const open=(c,v=!c.classList.contains('open'))=>{c.classList.toggle('open',v);$('.head',c).setAttribute('aria-expanded',v);kick()};
 // ---- choosing things, and the tool strip
@@ -375,7 +492,7 @@ function del(){if(!sel)return;if(sel.w){const w=S.w.find(x=>x.i==sel.w);S.w=S.w.
 function link(a,b){if(a==b)return;const o=S.w.find(w=>w.a==a&&w.b==b);if(o){pick({w:o.i});return}const w={i:nid(),a,b,c:S.col[a]||P,l:'',f:''};S.w.push(w);commit('Bubbles connected',name(a)+' → '+name(b));wires();pick({w:w.i})}
 // ---- new bubbles
 const W=230;
-function zoneAt(y,x){let best,bd=1e9;for(const z of $$('.zone')){if(z.classList.contains('shut'))continue;const r=z.getBoundingClientRect(),d=Math.max(r.top-y,y-r.bottom,0)+Math.max(r.left-x,x-r.right,0);if(d<bd){bd=d;best=z}}return best}
+function zoneAt(y,x){let best,bd=1e9;for(const z of $$('.zone')){if(z.classList.contains('shut')||!z.offsetParent)continue;const r=z.getBoundingClientRect(),d=Math.max(r.top-y,y-r.bottom,0)+Math.max(r.left-x,x-r.right,0);if(d<bd){bd=d;best=z}}return best}
 function add(x,y,extra={}){const z=zoneAt(y,x),r=z.getBoundingClientRect(),id=nid();const px=Math.max(10,Math.min(r.width-W-16,x-r.left-W/2)),py=Math.max(64,y-r.top-30);
  S.add.push({id,z:z.id.slice(2),fx:px/(r.width-4),y:Math.round(py)});Object.assign(S.txt,{[id+'.t']:'New bubble',[id+'.s']:'',[id+'.src']:'',[id+'.d']:''},extra);return id}
 function spot(){const y0=110,y1=innerHeight-150,m=map.getBoundingClientRect(),R=cards.map(c=>c.getBoundingClientRect()).filter(r=>r.width);let b,bd=1e9;
@@ -504,7 +621,7 @@ $('#lc').onclick=async()=>{const cell=x=>{x=x.replace(/[\t\n]/g,' ');return /^[=
 for(const b of $$('.fold'))b.onclick=()=>{const z=b.closest('.zone'),v=z.classList.toggle('shut');b.textContent=v?'Show':'Hide';b.setAttribute('aria-expanded',!v);if(v)z.style.minHeight='';else room();kick()};
 let f='';const filter=k=>{f=f==k?'':k;for(const b of $$('.f'))b.setAttribute('aria-pressed',b.dataset.k==f);for(const c of cards)c.classList.toggle('off',!!f&&c.dataset.k!=f)};
 for(const b of $$('.f'))b.onclick=()=>filter(b.dataset.k);
-$('#all').onclick=e=>{const v=e.target.textContent=='Open all';cards.forEach(c=>{if(!c.classList.contains('bare'))open(c,v)});e.target.textContent=v?'Close all':'Open all'};
+$('#all').onclick=e=>{const v=e.target.textContent=='Open all';if(TAB==2)$$('.dep').forEach(u=>dep(u,v));cards.forEach(c=>{if(inTab(c)&&!c.classList.contains('bare'))open(c,v)});e.target.textContent=v?'Close all':'Open all'};
 $('#ar').onclick=e=>e.target.setAttribute('aria-pressed',svg.classList.toggle('main'));
 // ---- enlarge a screenshot
 const shot=$('#big-shot');for(const b of $$('.shot'))b.onclick=()=>{const m=$('img',b);$('#si').src=m.src;$('#si').alt=$('#sc').textContent=m.alt;shot.showModal();$('.pic',shot).scrollLeft=0};
@@ -516,8 +633,22 @@ function show(){const [id,t,p]=TR[n],c=$('#'+id),z=c.closest('.zone');if(z.class
  for(const g of gs)if(g.classList.contains('lit'))for(const o of[g.dataset.a,g.dataset.b])$('#'+o).classList.remove('off');
  c.scrollIntoView({block:'center',behavior:calm.matches?'auto':'smooth'})}
 const stop=()=>{touring=false;$('#tour').classList.remove('on');cards.forEach(c=>c.classList.remove('spot','off'));lit()};
-$('#play').onclick=()=>{if(f)filter(f);TR=TOUR.filter(([id])=>!S.del[id]);if(!TR.length)return;touring=true;n=0;$('#tour').classList.add('on');show();$('#nx').focus({preventScroll:true})};
+$('#play').onclick=()=>{if(f)filter(f);TR=(TAB==2?TOUR2:TOUR).filter(([id])=>!S.del[id]);if(!TR.length)return;touring=true;n=0;$('#tour').classList.add('on');show();$('#nx').focus({preventScroll:true})};
 $('#nx').onclick=()=>{if(++n>=TR.length)stop();else show()};$('#bk').onclick=()=>{if(n)n--;show()};$('#cl').onclick=stop;addEventListener('keydown',e=>{if(touring&&e.key=='Escape'&&!shot.open)stop()});
+// ---- the two versions
+const TOUR2=[['q1','1. The playbook','Every client starts here. Two long calls, our research, and a plan with a price.'],['q2','2. Topics','Each week the agents suggest topics, and a person picks.'],['q3','3. Scripts','What to say, in the client’s own voice.'],['q4','4. Content','Videos, carousels and stories.'],['q5','5. Check','An agent looks first, then one of us, then the client.'],['q6','6. Publish, results','We post, read the numbers, and choose the next topics with them.'],['q7','7. The client portal','Where the client sees all of it.'],['q8','8. The brain','What we know about every client, in one place.'],['q9','9 to 12. How we run it','We decide and ask in Slack. Our calls become to-dos.'],['q11','11. The orchestrator','It splits each request into jobs for four departments of agents.']];
+const steps=$$('.steps li');
+function tab(n,keep){if(touring)stop();endEdit();if(f)filter(f);sel=null;TAB=n;map.dataset.tab=n;try{localStorage['map:tab']=n}catch{}for(const b of $$('#tabs button'))b.setAttribute('aria-selected',b.dataset.tab==n);
+ steps[0].classList.toggle('on',n==1);steps[1].classList.toggle('on',n==2);$('#all').textContent='Open all';apply();if(!keep)scrollTo({top:Math.min(scrollY,$('#tabs').offsetTop)})}
+for(const b of $$('#tabs button'))b.onclick=()=>tab(+b.dataset.tab);
+function goTo(id){const c=$('#'+id);if(!c||c.hidden)return;const z=c.closest('.zone'),t=z.classList.contains('v2')?2:1;if(t!=TAB)tab(t,1);if(z.classList.contains('shut'))$('.fold',z).click();const u=c.closest('.dep');if(u)dep(u,true);if(!c.classList.contains('bigb')&&!c.classList.contains('bare'))open(c,true);
+ c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1900);c.scrollIntoView({block:'center',behavior:calm.matches?'auto':'smooth'});$('.head',c).focus({preventScroll:true})}
+const dep=(u,v=u.classList.contains('shut'))=>{u.classList.toggle('shut',!v);const n=$$('.sat',u).filter(c=>!c.hidden).length,b=$('.depb',u);b.textContent=(v?'Hide ':'Show ')+n+(n==1?' agent':' agents');b.setAttribute('aria-expanded',v);kick()};
+for(const u of $$('.dep')){dep(u,false);$('.bigb',u).addEventListener('click',e=>{const b=e.target.closest('.depb');if(editing||(editOn&&!b))return;if(dragged)return;dep(u)})}
+const oldD=$('#old');let oldId='';
+map.addEventListener('click',e=>{const b=e.target.closest('.wire button');if(!b)return;if(b.dataset.to){goTo(b.dataset.to);return}oldId=b.dataset.v1;const g=!!S.del[oldId];$('#oh').textContent=name(oldId);$('#os').textContent=plain(txt(oldId+'.s'));$('#oc').textContent='From the full map'+(plain(txt(oldId+'.src'))?' · '+plain(txt(oldId+'.src')):'');$('#od').innerHTML=(g?'<p>This box was deleted from the full map.</p>':'')+txt(oldId+'.d');$('#om').hidden=g;oldD.showModal()});
+$('#ox').onclick=()=>oldD.close();$('#om').onclick=()=>{oldD.close();goTo(oldId)};oldD.addEventListener('click',e=>{if(e.target==oldD)oldD.close()});
+steps[0].classList.toggle('on',TAB==1);steps[1].classList.toggle('on',TAB==2);steps[0].lastChild.textContent='The full map';for(const b of $$('#tabs button'))b.setAttribute('aria-selected',b.dataset.tab==TAB);
 // ---- start
 const ro=new ResizeObserver(()=>{room();draw()});ro.observe(map);BUILT.forEach(bind);apply();btns();toSheet();$('#lg').textContent=`Changes (${LOG.length})`;
 document.fonts?.ready.then(kick);addEventListener('load',kick);addEventListener('resize',()=>{if(editOn&&!wide())mode(false);cards.forEach(place);room();kick()});kick();
